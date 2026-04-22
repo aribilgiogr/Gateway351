@@ -11,12 +11,16 @@
       "description": "Yerel Gateway Sunucusu"
     }
   ],
+  "tags": [
+    { "name": "Son Depremler" },
+    { "name": "Otopark Yönetimi" }
+  ],
   "paths": {
     "/ispark": {
       "get": {
         "summary": "Otopark Listesini Getir",
         "description": "Sistemdeki tüm otopark alanlarının genel bilgilerini, anlık doluluk oranlarını ve konum koordinatlarını listeler.",
-        "tags": ["Otopark Yönetimi"],
+        "tags": [ "Otopark Yönetimi" ],
         "responses": {
           "200": {
             "description": "Otopark listesi başarıyla getirildi.",
@@ -38,7 +42,7 @@
       "get": {
         "summary": "Otopark Detay Bilgilerini Getir",
         "description": "Belirli bir otoparkın adres, çalışma saatleri, ücret tarifesi ve poligon verileri gibi detaylarını döndürür.",
-        "tags": ["Otopark Yönetimi"],
+        "tags": [ "Otopark Yönetimi" ],
         "parameters": [
           {
             "name": "id",
@@ -66,6 +70,26 @@
           }
         }
       }
+    },
+    "/koeri": {
+      "get": {
+        "summary": "KOERI verilerini getir",
+        "description": "TÜRKİYE VE YAKIN ÇEVRESİNDEKİ SON DEPREMLER BÖLGESEL DEPREM-TSUNAMİ İZLEME VE DEĞERLENDİRME MERKEZİ HIZLI ÇÖZÜMLERİ (YAPAY SARSINTI ANALİZİ YAPILMAMIŞTIR) Son 500 deprem listelenmiştir.",
+        "tags": [ "Son Depremler" ],
+        "responses": {
+          "200": {
+            "description": "Başarılı yanıt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "KOERI servis yanıtı"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -74,39 +98,120 @@
         "type": "object",
         "title": "Otopark Özet Bilgisi",
         "properties": {
-          "parkID": { "type": "integer", "example": 3068 },
-          "parkName": { "type": "string", "example": "Merkez Otoparkı" },
-          "lat": { "type": "string", "example": "41.0246" },
-          "lng": { "type": "string", "example": "29.0915" },
-          "capacity": { "type": "integer", "example": 1029 },
-          "emptyCapacity": { "type": "integer", "example": 356 },
-          "workHours": { "type": "string", "example": "24 Saat" },
-          "parkType": { "type": "string", "example": "KAPALI OTOPARK" },
-          "freeTime": { "type": "integer", "example": 15 },
-          "district": { "type": "string", "example": "ÜMRANİYE" },
-          "isOpen": { "type": "integer", "example": 1 }
+          "parkID": {
+            "type": "integer",
+            "example": 3068
+          },
+          "parkName": {
+            "type": "string",
+            "example": "Merkez Otoparkı"
+          },
+          "lat": {
+            "type": "string",
+            "example": "41.0246"
+          },
+          "lng": {
+            "type": "string",
+            "example": "29.0915"
+          },
+          "capacity": {
+            "type": "integer",
+            "example": 1029
+          },
+          "emptyCapacity": {
+            "type": "integer",
+            "example": 356
+          },
+          "workHours": {
+            "type": "string",
+            "example": "24 Saat"
+          },
+          "parkType": {
+            "type": "string",
+            "example": "KAPALI OTOPARK"
+          },
+          "freeTime": {
+            "type": "integer",
+            "example": 15
+          },
+          "district": {
+            "type": "string",
+            "example": "ÜMRANİYE"
+          },
+          "isOpen": {
+            "type": "integer",
+            "example": 1
+          }
         }
       },
       "OtoparkDetay": {
         "type": "object",
         "title": "Otopark Detaylı Verisi",
         "properties": {
-          "locationName": { "type": "string", "example": "0174 Şehir Merkezi Açık Otoparkı" },
-          "parkID": { "type": "integer", "example": 1487 },
-          "parkName": { "type": "string", "example": "Şehir Merkezi Otoparkı" },
-          "lat": { "type": "string", "example": "41.0157" },
-          "lng": { "type": "string", "example": "28.9405" },
-          "capacity": { "type": "integer", "example": 397 },
-          "emptyCapacity": { "type": "integer", "example": 88 },
-          "updateDate": { "type": "string", "example": "22.04.2026 11:35:01" },
-          "workHours": { "type": "string", "example": "24 Saat" },
-          "parkType": { "type": "string", "example": "AÇIK OTOPARK" },
-          "freeTime": { "type": "integer", "example": 5 },
-          "monthlyFee": { "type": "integer", "example": 5100 },
-          "tariff": { "type": "string", "example": "0-1 Saat: 140,00 TL; Tam Gün: 450,00 TL" },
-          "district": { "type": "string", "example": "FATİH" },
-          "address": { "type": "string", "example": "Molla Gürani Mah. No:2/1" },
-          "areaPolygon": { "type": "string", "example": "POLYGON ((...))" }
+          "locationName": {
+            "type": "string",
+            "example": "0174 Şehir Merkezi Açık Otoparkı"
+          },
+          "parkID": {
+            "type": "integer",
+            "example": 1487
+          },
+          "parkName": {
+            "type": "string",
+            "example": "Şehir Merkezi Otoparkı"
+          },
+          "lat": {
+            "type": "string",
+            "example": "41.0157"
+          },
+          "lng": {
+            "type": "string",
+            "example": "28.9405"
+          },
+          "capacity": {
+            "type": "integer",
+            "example": 397
+          },
+          "emptyCapacity": {
+            "type": "integer",
+            "example": 88
+          },
+          "updateDate": {
+            "type": "string",
+            "example": "22.04.2026 11:35:01"
+          },
+          "workHours": {
+            "type": "string",
+            "example": "24 Saat"
+          },
+          "parkType": {
+            "type": "string",
+            "example": "AÇIK OTOPARK"
+          },
+          "freeTime": {
+            "type": "integer",
+            "example": 5
+          },
+          "monthlyFee": {
+            "type": "integer",
+            "example": 5100
+          },
+          "tariff": {
+            "type": "string",
+            "example": "0-1 Saat: 140,00 TL; Tam Gün: 450,00 TL"
+          },
+          "district": {
+            "type": "string",
+            "example": "FATİH"
+          },
+          "address": {
+            "type": "string",
+            "example": "Molla Gürani Mah. No:2/1"
+          },
+          "areaPolygon": {
+            "type": "string",
+            "example": "POLYGON ((...))"
+          }
         }
       }
     }

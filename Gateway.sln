@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36408.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gateway", "Gateway\Gateway.csproj", "{F24611BE-7192-4938-A363-493228334DF1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarthquakesAdapter", "EarthquakesAdapter\EarthquakesAdapter.csproj", "{0944E8FF-1096-4BFC-A041-DC8D7106B2A3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{F24611BE-7192-4938-A363-493228334DF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F24611BE-7192-4938-A363-493228334DF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F24611BE-7192-4938-A363-493228334DF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0944E8FF-1096-4BFC-A041-DC8D7106B2A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0944E8FF-1096-4BFC-A041-DC8D7106B2A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0944E8FF-1096-4BFC-A041-DC8D7106B2A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0944E8FF-1096-4BFC-A041-DC8D7106B2A3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

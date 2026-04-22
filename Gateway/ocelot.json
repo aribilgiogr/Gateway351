@@ -26,6 +26,30 @@
       "DownstreamPathTemplate": "/ispark/parkDetay?id={id}",
       "UpstreamPathTemplate": "/ispark/{id}",
       "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7001
+        }
+      ],
+      "DownstreamScheme": "https",
+      "DownstreamPathTemplate": "/",
+      "UpstreamPathTemplate": "/koeri",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "www.infrastructure.gov.au",
+          "Port": 443
+        }
+      ],
+      "DownstreamScheme": "https",
+      "DownstreamPathTemplate": "/sites/default/files/documents/example-of-an-xml-file-for-rav-submission.xml",
+      "UpstreamPathTemplate": "/ornek",
+      "UpstreamHttpMethod": [ "GET" ]
     }
   ]
 }
