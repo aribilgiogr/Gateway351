@@ -1,0 +1,31 @@
+{
+  "GlobalConfiguration": {
+    "BaseUrl": "https://localhost:7000"
+  },
+  "Routes": [
+    {
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "api.ibb.gov.tr",
+          "Port": 443
+        }
+      ],
+      "DownstreamScheme": "https",
+      "DownstreamPathTemplate": "/ispark/park",
+      "UpstreamPathTemplate": "/ispark",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "api.ibb.gov.tr",
+          "Port": 443
+        }
+      ],
+      "DownstreamScheme": "https",
+      "DownstreamPathTemplate": "/ispark/parkDetay?id={id}",
+      "UpstreamPathTemplate": "/ispark/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    }
+  ]
+}
